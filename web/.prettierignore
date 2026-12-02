@@ -1,0 +1,5 @@
+# Machine-written lockfile
+package-lock.json
+
+# Managed by `next dev` (the block between the nextjs-agent-rules markers is rewritten)
+AGENTS.md
