@@ -4,3 +4,11 @@
 !.env.example
 .venv/
 __pycache__/
+
+# Claude Code personal instructions (never commit)
+CLAUDE.local.md
+
+# Python tool caches
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
