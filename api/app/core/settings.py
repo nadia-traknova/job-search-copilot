@@ -20,6 +20,12 @@ class Settings(BaseSettings):
 
     anthropic_api_key: SecretStr
 
+    # LLM calls (app/llm). The model must have a price in app/llm/pricing.py.
+    llm_model: str = "claude-sonnet-5-5"
+    llm_max_tokens: int = 16000  # includes thinking tokens
+    llm_timeout_seconds: float = 120  # per attempt; retries add more
+    llm_max_retries: int = 2
+
 
 @lru_cache
 def get_settings() -> Settings:
