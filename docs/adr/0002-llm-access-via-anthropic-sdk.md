@@ -1,7 +1,7 @@
 # ADR-0002: LLM access through the official `anthropic` Python SDK behind a thin `LlmClient` protocol
 
-- **Status:** Proposed
-- **Date:** 2026-12-01
+- **Status:** Accepted
+- **Date:** 2026-12-01 (proposed); accepted 2026-12-30, when the LLM layer was built
 
 ## Context
 
@@ -20,5 +20,6 @@ Use the official `anthropic` Python SDK. All LLM access goes through an `LlmClie
 ## Consequences
 
 - Services depend on the protocol, not the SDK, so tests use the fake client and switching later is cheap.
+- The adapter calls `messages.create()` with the schema from `anthropic.transform_schema()` and validates the reply itself, instead of using `messages.parse()`. `parse()` validates before it returns, so a refused or cut-off reply raises a validation error and its `stop_reason` is lost.
 - We write and maintain the connecting code ourselves: the protocol, the Anthropic adapter and the fake client. A framework would ship some of this ready-made.
 - Revisit at v1, when tool calling with user approval arrives: decide then whether a framework earns its place.
