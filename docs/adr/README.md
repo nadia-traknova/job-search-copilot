@@ -13,7 +13,7 @@ An ADR is a short note that records one architecture or library decision: the co
 | ADR | Decision | Status |
 |---|---|---|
 | [0001](0001-stack.md) | Stack: Next.js frontend, Python (FastAPI) backend, Supabase, Claude API | Accepted |
-| [0002](0002-llm-access-via-anthropic-sdk.md) | LLM access through the official `anthropic` Python SDK behind a thin `LlmClient` protocol | Proposed |
+| [0002](0002-llm-access-via-anthropic-sdk.md) | LLM access through the official `anthropic` Python SDK behind a thin `LlmClient` protocol | Accepted |
 | [0003](0003-candidate-profile-not-cv-file.md) | A curated candidate profile instead of the CV file; data minimization | Accepted |
 | [0004](0004-untrusted-content-policy.md) | Untrusted-content policy for job posts and CV text | Accepted |
 | [0005](0005-testing-strategy.md) | Testing: pytest and Vitest, a fake LLM client, one E2E smoke test, paid evals as a separate script | Proposed |
